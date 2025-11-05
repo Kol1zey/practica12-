@@ -1,0 +1,26 @@
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using System.Xml.Linq;
+namespace domashechkaMDK
+{
+    internal class Program
+    {
+        class Settings
+        {
+            private static readonly string ConfigFilePath;
+            static Settings()
+            {
+                ConfigFilePath = "C:/Configutation/config.json";
+            }
+            public static void ShowPath()
+            {
+                Console.WriteLine($"Путь к файлу конфигурации: {ConfigFilePath}");
+            }
+        }
+        static void Main(string[] args)
+        {
+            Settings.ShowPath();
+            Console.ReadKey();
+        }
+    }
+}
