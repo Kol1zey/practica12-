@@ -1,0 +1,41 @@
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using System.Xml.Linq;
+namespace domashechkaMDK
+{
+    internal class Program
+    {
+       class Calculator
+        {
+            public static double Add(double a, double b)
+            {
+                return a + b;
+            }
+            public static double Substract(double a, double b)
+            {
+                return a - b;
+            }
+            public static double Multiply(double a, double b)
+            {
+                return a * b;
+            }
+            public static double Divide(double a, double b)
+            {
+                if (b == 0)
+                {
+                    Console.WriteLine("Ошибка: деление на ноль!");
+                    return double.NaN;
+                }
+                return a / b;
+            }
+        }
+        static void Main(string[] args)
+        {
+            Console.WriteLine($"Сложение: {Calculator.Add(10, 5)}");
+            Console.WriteLine($"Вычитание: {Calculator.Substract(10, 5)}");
+            Console.WriteLine($"Умножение: {Calculator.Multiply(10, 5)}");
+            Console.WriteLine($"Деление: {Calculator.Divide(10, 0)}");
+            Console.ReadKey();
+        }
+    }
+}
