@@ -1,0 +1,24 @@
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using System.Xml.Linq;
+namespace domashechkaMDK
+{
+    internal class Program
+    {
+       class ProgramConfig
+        {
+            public const string Version = "1.0.0";
+            public const string DeveloperName = "Алферов Николай";
+            public static void PrintInfo()
+            {
+                Console.WriteLine($"Версия: {Version}");
+                Console.WriteLine($"Разработчик: {DeveloperName}");
+            }
+        }
+        static void Main(string[] args)
+        {
+            ProgramConfig.PrintInfo();
+            Console.ReadKey();
+        }
+    }
+}
