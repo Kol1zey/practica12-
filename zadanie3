@@ -1,0 +1,29 @@
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using System.Xml.Linq;
+namespace domashechkaMDK
+{
+    internal class Program
+    {
+       class ObjectCounter
+        {
+            private static int count = 0;
+            public ObjectCounter()
+            {
+                count += 1;
+            }
+            public static void FinalCount()
+            {
+                Console.WriteLine($"Количество объектов: {count}");
+            }
+        }
+        static void Main(string[] args)
+        {
+            ObjectCounter object1 = new ObjectCounter();
+            ObjectCounter object2 = new ObjectCounter();
+            ObjectCounter object3 = new ObjectCounter();
+            ObjectCounter.FinalCount();
+            Console.ReadKey();
+        }
+    }
+}
