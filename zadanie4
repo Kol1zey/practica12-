@@ -1,0 +1,41 @@
+using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using System.Xml.Linq;
+namespace domashechkaMDK
+{
+    internal class Program
+    {
+        public class Book
+        {
+            private readonly string isbn;
+            private string title;
+            private string author;
+            public string Title
+            {
+                get { return title; }
+                set { title = value; }
+            }
+            public string Author
+            {
+                get { return author; }
+                set { author = value; }
+            }
+            public Book(string isbn, string title, string author)
+            {
+                this.isbn = isbn;
+                this.title = title;
+                this.author = author;
+            }
+            public void ShowInfo()
+            {
+                Console.WriteLine($"ISBN: {isbn}, название: {title}, автор: {author}.");
+            }
+            static void Main(string[] args)
+            {
+                Book mybook = new Book("121415", "Война и Мир", "Лев Толтстой");
+                mybook.ShowInfo();
+                Console.ReadKey();
+            }
+        }
+    }
+}
